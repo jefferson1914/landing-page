@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAR Content Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-tab.active {
+            color: #ff6b6b;
+            background: white;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #ee5a24);
+        }
+
+        .content {
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .result-card h4 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .result-content {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+            font-size: 14px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .template-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .template-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .template-item:hover {
+            border-color: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .template-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .template-item p {
+            color: #6c757d;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .calendar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .calendar-day {
+            padding: 10px 5px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: #f8f9fa;
+        }
+
+        .calendar-day.today {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .calendar-day.has-content {
+            background: #28a745;
+            color: white;
+        }
+
+        .floating-menu {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .nav-tab {
+                font-size: 10px;
+                padding: 12px 8px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📲 VAR Content Pro</h1>
+            <p>Conteúdo que vende sem mostrar o rosto</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('home')">🏠 Início</button>
+            <button class="nav-tab" onclick="showTab('carousel')">🎠 Carrossel</button>
+            <button class="nav-tab" onclick="showTab('reels')">🎬 Reels</button>
+            <button class="nav-tab" onclick="showTab('ads')">📢 Ads</button>
+            <button class="nav-tab" onclick="showTab('calendar')">📅 Agenda</button>
+        </div>
+
+        <div class="content">
+            <!-- HOME TAB -->
+            <div id="home" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalContent">127</div>
+                        <div class="stat-label">Conteúdos Criados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalViews">R$ 12.4K</div>
+                        <div class="stat-label">Faturamento Mês</div>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="showTab('carousel')">
+                    <h3>🎠 Criador de Carrosséis</h3>
+                    <p>Gere carrosséis com autoridade em segundos usando IA avançada</p>
+                </div>
+
+                <div class="feature-card" onclick="showTab('reels')">
+                    <h3>🎬 Roteiros de Reels</h3>
+                    <p>Scripts de 15s que viralizam sem mostrar o rosto</p>
+                </div>
+
+                <div class="feature-card" onclick="showTab('ads')">
+                    <h3>📢 Criativos para Ads</h3>
+                    <p>Templates de alta conversão para Facebook Ads</p>
+                </div>
+
+                <div class="feature-card" onclick="showTab('calendar')">
+                    <h3>📅 Calendário de Conteúdo</h3>
+                    <p>Planeje e organize suas postagens mensais</p>
+                </div>
+            </div>
+
+            <!-- CAROUSEL TAB -->
+            <div id="carousel" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">🎠 Criador de Carrosséis</h2>
+                
+                <div class="input-group">
+                    <label>Nicho/Produto:</label>
+                    <select id="carouselNiche">
+                        <option value="afiliados">Marketing de Afiliados</option>
+                        <option value="emagrecimento">Emagrecimento</option>
+                        <option value="investimentos">Investimentos</option>
+                        <option value="relacionamentos">Relacionamentos</option>
+                        <option value="autoestima">Autoestima</option>
+                        <option value="empreendedorismo">Empreendedorismo</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Objetivo do Post:</label>
+                    <select id="carouselGoal">
+                        <option value="autoridade">Gerar Autoridade</option>
+                        <option value="engajamento">Aumentar Engajamento</option>
+                        <option value="vendas">Gerar Vendas</option>
+                        <option value="leads">Capturar Leads</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Palavra-chave principal:</label>
+                    <input type="text" id="carouselKeyword" placeholder="Ex: Como ganhar dinheiro online">
+                </div>
+
+                <button class="btn" onclick="generateCarousel()">🚀 Gerar Carrossel</button>
+
+                <div class="loading" id="carouselLoading">
+                    <div class="spinner"></div>
+                    <p>Criando seu carrossel...</p>
+                </div>
+
+                <div id="carouselResult" style="display: none;"></div>
+            </div>
+
+            <!-- REELS TAB -->
+            <div id="reels" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">🎬 Roteiros de Reels</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Reel:</label>
+                    <select id="reelsType">
+                        <option value="dicas">Dicas Rápidas</option>
+                        <option value="storytelling">Storytelling</option>
+                        <option value="antes-depois">Antes e Depois</option>
+                        <option value="mitos">Mitos vs Verdades</option>
+                        <option value="tutorial">Tutorial Rápido</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Produto/Oferta:</label>
+                    <input type="text" id="reelsProduct" placeholder="Ex: Curso de Afiliados">
+                </div>
+
+                <div class="input-group">
+                    <label>CTA Principal:</label>
+                    <select id="reelsCTA">
+                        <option value="link-bio">Link na Bio</option>
+                        <option value="dm">Chama no Direct</option>
+                        <option value="comentario">Comenta aí embaixo</option>
+                        <option value="salvar">Salva esse post</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="generateReels()">🎬 Gerar Roteiro</button>
+
+                <div class="loading" id="reelsLoading">
+                    <div class="spinner"></div>
+                    <p>Criando seu roteiro...</p>
+                </div>
+
+                <div id="reelsResult" style="display: none;"></div>
+            </div>
+
+            <!-- ADS TAB -->
+            <div id="ads" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">📢 Criativos para Ads</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Criativo:</label>
+                    <select id="adsType">
+                        <option value="vsl">VSL (Video Sales Letter)</option>
+                        <option value="ebook">E-book Gratuito</option>
+                        <option value="webinar">Webinar</option>
+                        <option value="consultoria">Consultoria</option>
+                        <option value="curso">Curso Online</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Avatar (Público-alvo):</label>
+                    <select id="adsAvatar">
+                        <option value="iniciante">Iniciante (Quer começar)</option>
+                        <option value="frustrado">Frustrado (Já tentou e não deu certo)</option>
+                        <option value="avancado">Avançado (Quer otimizar)</option>
+                        <option value="cetico">Cético (Desacredita)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Oferta/Produto:</label>
+                    <input type="text" id="adsOffer" placeholder="Ex: Método VAR - Ganhe R$ 3k/mês">
+                </div>
+
+                <div class="input-group">
+                    <label>Preço/Benefício Principal:</label>
+                    <input type="text" id="adsBenefit" placeholder="Ex: R$ 97 - Sistema completo">
+                </div>
+
+                <button class="btn" onclick="generateAds()">📢 Gerar Criativo</button>
+
+                <div class="loading" id="adsLoading">
+                    <div class="spinner"></div>
+                    <p>Criando seu criativo...</p>
+                </div>
+
+                <div id="adsResult" style="display: none;"></div>
+            </div>
+
+            <!-- CALENDAR TAB -->
+            <div id="calendar" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">📅 Calendário de Conteúdo</h2>
+                
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
+                        <h3 id="currentMonth">Janeiro 2025</h3>
+                        <button class="calendar-nav" onclick="changeMonth(1)">›</button>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4 style="margin-bottom: 15px;">📝 Conteúdo do Dia</h4>
+                    <div id="dayContent" style="background: #f8f9fa; padding: 15px; border-radius: 10px; font-size: 14px;">
+                        Selecione um dia no calendário para ver o conteúdo programado
+                    </div>
+                </div>
+
+                <button class="btn" style="margin-top: 20px;" onclick="generateMonthContent()">🗓️ Gerar Mês Completo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-menu">
+        <button class="fab" onclick="showQuickCreate()" title="Criação Rápida">⚡</button>
+    </div>
+
+    <script>
+        // Global variables
+        let currentMonth = 0;
+        let currentYear = 2025;
+        const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                       'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        
+        // Content data storage
+        let contentData = {
+            totalContent: 127,
+            totalRevenue: 12400,
+            monthlyContent: {}
+        };
+
+        // Tab navigation
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to corresponding nav tab
+            event.target.classList.add('active');
+        }
+
+        // Carousel Generator
+        function generateCarousel() {
+            const niche = document.getElementById('carouselNiche').value;
+            const goal = document.getElementById('carouselGoal').value;
+            const keyword = document.getElementById('carouselKeyword').value;
+            
+            if (!keyword.trim()) {
+                alert('Por favor, digite uma palavra-chave!');
+                return;
+            }
+            
+            showLoading('carouselLoading');
+            
+            setTimeout(() => {
+                const carousel = generateCarouselContent(niche, goal, keyword);
+                showResult('carouselResult', carousel, 'Seu Carrossel Está Pronto! 🎠');
+                hideLoading('carouselLoading');
+                updateStats();
+            }, 2000);
+        }
+
+        function generateCarouselContent(niche, goal, keyword) {
+            const templates = {
+                afiliados: {
+                    autoridade: [
+                        `Slide 1: "${keyword}" - A verdade que ninguém conta`,
+                        `Slide 2: ❌ MITO: Você precisa de muito dinheiro para começar`,
+                        `Slide 3: ✅ VERDADE: R$ 0 é suficiente se você souber onde focar`,
+                        `Slide 4: 🎯 O segredo está na escolha do produto certo`,
+                        `Slide 5: 📈 Resultados reais: R$ 3.247 no primeiro mês`,
+                        `Slide 6: 🔗 Quer o método completo? Link na bio`,
+                        `Slide 7: 💬 Comenta "QUERO" que eu te ensino por onde começar`
+                    ],
+                    engajamento: [
+                        `Slide 1: ${keyword} - Qual dessas situações é VOCÊ?`,
+                        `Slide 2: 🤔 A) Ainda não começou mas quer muito`,
+                        `Slide 3: 😤 B) Já tentou mas não deu certo`,
+                        `Slide 4: 💪 C) Faturando mas quer escalar`,
+                        `Slide 5: 🎯 Para cada perfil tem uma estratégia`,
+                        `Slide 6: 📝 Comenta sua letra que eu te ajudo`,
+                        `Slide 7: ➡️ Bora conversar no direct!`
+                    ]
+                }
+            };
+            
+            const defaultTemplate = [
+                `Slide 1: ${keyword} - Tudo que você precisa saber`,
+                `Slide 2: 🚫 Erro #1: Não ter uma estratégia clara`,
+                `Slide 3: 🚫 Erro #2: Querer resultados imediatos`,
+                `Slide 4: 🚫 Erro #3: Não conhecer seu público`,
+                `Slide 5: ✅ A fórmula que realmente funciona`,
+                `Slide 6: 📊 Resultados comprovados de alunos`,
+                `Slide 7: 🔗 Link na bio para saber mais`,
+                `Slide 8: 💬 Salva esse post e marca um amigo!`
+            ];
+            
+            return templates[niche]?.[goal] || defaultTemplate;
+        }
+
+        // Reels Generator
+        function generateReels() {
+            const type = document.getElementById('reelsType').value;
+            const product = document.getElementById('reelsProduct').value;
+            const cta = document.getElementById('reelsCTA').value;
+            
+            if (!product.trim()) {
+                alert('Por favor, digite o produto/oferta!');
+                return;
+            }
+            
+            showLoading('reelsLoading');
+            
+            setTimeout(() => {
+                const reels = generateReelsContent(type, product, cta);
+                showResult('reelsResult', reels, 'Seu Roteiro de Reels Está Pronto! 🎬');
+                hideLoading('reelsLoading');
+                updateStats();
+            }, 2000);
+        }
+
+        function generateReelsContent(type, product, cta) {
+            const scripts = {
+                dicas: [
+                    `🎬 ABERTURA (2s): "3 dicas para ${product.toLowerCase()}"`,
+                    `📝 DICA 1 (4s): "Primeira coisa: foque no básico"`,
+                    `💡 DICA 2 (4s): "Segunda: seja consistente todos os dias"`,  
+                    `🚀 DICA 3 (3s): "Terceira: meça seus resultados"`,
+                    `🎯 CTA (2s): "${getCTAText(cta)}"`
+                ],
+                storytelling: [
+                    `🎬 ABERTURA (3s): "Há 6 meses eu estava quebrado..."`,
+                    `😔 PROBLEMA (4s): "Tentava de tudo mas nada dava certo"`,
+                    `💡 DESCOBERTA (4s): "Até descobrir ${product.toLowerCase()}"`,
+                    `📈 RESULTADO (3s): "Hoje faturo 5 dígitos por mês"`,
+                    `🎯 CTA (1s): "${getCTAText(cta)}"`
+                ],
+                tutorial: [
+                    `🎬 ABERTURA (2s): "Como usar ${product.toLowerCase()}"`,
+                    `📋 PASSO 1 (4s): "Primeiro: defina seu objetivo"`,
+                    `⚙️ PASSO 2 (4s): "Segundo: configure tudo certinho"`,
+                    `🚀 PASSO 3 (3s): "Terceiro: coloque em prática"`,
+                    `✅ RESULTADO (2s): "E pronto! Agora é só lucrar"`,
+                    `🎯 CTA (1s): "${getCTAText(cta)}"`
+                ]
+            };
+            
+            return scripts[type] || scripts.dicas;
+        }
+
+        function getCTAText(cta) {
+            const ctas = {
+                'link-bio': 'Link na bio!',
+                'dm': 'Chama no direct!',
+                'comentario': 'Comenta aí!',
+                'salvar': 'Salva esse post!'
+            };
+            return ctas[cta] || 'Link na bio!';
+        }
+
+        // Ads Generator
+        function generateAds() {
+            const type = document.getElementById('adsType').value;
+            const avatar = document.getElementById('adsAvatar').value;
+            const offer = document.getElementById('adsOffer').value;
+            const benefit = document.getElementById('adsBenefit').value;
+            
+            if (!offer.trim()) {
+                alert('Por favor, digite a oferta/produto!');
+                return;
+            }
+            
+            showLoading('adsLoading');
+            
+            setTimeout(() => {
+                const ads = generateAdsContent(type, avatar, offer, benefit);
+                showResult('adsResult', ads, 'Seu Criativo de Alta Conversão Está Pronto! 📢');
+                hideLoading('adsLoading');
+                updateStats();
+            }, 2500);
+        }
+
+        function generateAdsContent(type, avatar, offer, benefit) {
+            const hooks = {
+                iniciante: "Se você ainda não começou mas quer MUITO sair do zero...",
+                frustrado: "Já tentou TUDO mas ainda não conseguiu o resultado que queria?",
+                avancado: "Faturando bem mas quer ESCALAR de vez seus resultados?",
+                cetico: "Desacredita que é possível? Eu também desacreditava até ver isso..."
+            };
+
+            const bodies = {
+                vsl: `Descobri um método que está mudando a vida de pessoas comuns...
+
+📈 Resultados REAIS dos últimos 30 dias:
+• Maria: R$ 4.247 no primeiro mês
+• João: R$ 8.932 em 45 dias  
+• Ana: R$ 12.450 trabalhando 2h por dia
+
+💰 ${offer}
+💎 Por apenas ${benefit}
+
+⚠️ ATENÇÃO: Vagas limitadas!`,
+                
+                ebook: `Baixe GRÁTIS o e-book que já mudou a vida de +10.000 pessoas!
+
+📚 "${offer}" - Tudo que você precisa saber
+
+✅ Passo a passo completo
+✅ Estratégias comprovadas  
+✅ Cases reais de sucesso
+✅ Bônus exclusivos
+
+🎁 100% GRATUITO por tempo limitado!`,
+
+                webinar: `🔴 AO VIVO HOJE às 20h!
+
+"${offer}" - Masterclass Gratuita
+
+Você vai descobrir:
+✅ O método exato que uso para faturar ${benefit}
+✅ Como começar do ZERO mesmo sem experiência
+✅ 3 erros que 99% das pessoas cometem
+
+🎁 BÔNUS para quem participar ao vivo!
+📅 Confirme sua presença agora:`
+            };
+
+            return {
+                hook: hooks[avatar],
+                body: bodies[type] || bodies.vsl,
+                cta: "👆 CLIQUE NO BOTÃO AZUL E GARANTE SUA VAGA!"
+            };
+        }
+
+        // Calendar functions
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            updateCalendar();
+        }
+
+        function updateCalendar() {
+            document.getElementById('currentMonth').textContent = `${months[currentMonth]} ${currentYear}`;
+            
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            // Days of week headers
+            const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            daysOfWeek.forEach(day => {
+                const header = document.createElement('div');
+                header.style.fontWeight = 'bold';
+                header.style.padding = '10px 5px';
+                header.style.fontSize = '10px';
+                header.style.color = '#666';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            
+            // Add empty cells for days before first day of month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                grid.appendChild(emptyDay);
+            }
+            
+            // Add days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                
+                // Check if it's today
+                if (currentYear === today.getFullYear() && 
+                    currentMonth === today.getMonth() && 
+                    day === today.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Check if day has content
+                const dayKey = `${currentYear}-${currentMonth}-${day}`;
+                if (contentData.monthlyContent[dayKey]) {
+                    dayElement.classList.add('has-content');
+                }
+                
+                dayElement.onclick = () => showDayContent(day);
+                grid.appendChild(dayElement);
+            }
+        }
+
+        function showDayContent(day) {
+            const dayKey = `${currentYear}-${currentMonth}-${day}`;
+            const content = contentData.monthlyContent[dayKey];
+            
+            const dayContentDiv = document.getElementById('dayContent');
+            
+            if (content) {
+                dayContentDiv.innerHTML = `
+                    <h5 style="color: #ff6b6b; margin-bottom: 10px;">📅 Dia ${day} - ${months[currentMonth]}</h5>
+                    <div style="background: white; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+                        <strong>📱 Post do Instagram:</strong><br>
+                        ${content.instagram}
+                    </div>
+                    <div style="background: white; padding: 10px; border-radius: 8px;">
+                        <strong>📊 Stories:</strong><br>
+                        ${content.stories}
+                    </div>
+                `;
+            } else {
+                dayContentDiv.innerHTML = `
+                    <h5 style="color: #666; margin-bottom: 10px;">📅 Dia ${day} - ${months[currentMonth]}</h5>
+                    <p style="color: #999;">Nenhum conteúdo programado para este dia.</p>
+                    <button class="btn" style="margin-top: 10px; padding: 8px 15px; font-size: 12px;" onclick="generateDayContent(${day})">
+                        ➕ Criar Conteúdo
+                    </button>
+                `;
+            }
+        }
+
+        function generateDayContent(day) {
+            const dayKey = `${currentYear}-${currentMonth}-${day}`;
+            
+            const contents = [
+                {
+                    instagram: "💰 3 formas de começar a faturar online ainda hoje!\n\n1️⃣ Marketing de Afiliados\n2️⃣ Infoprodutos\n3️⃣ Consultoria\n\n📲 Qual você vai testar primeiro? Comenta aí! 👇",
+                    stories: "🔥 DICA DO DIA: O segredo não é ter muitos seguidores, é ter os CERTOS! Foco na qualidade sempre! 💪"
+                },
+                {
+                    instagram: "🎯 Por que 90% falha no marketing digital?\n\n❌ Quer resultado sem consistência\n❌ Pula de estratégia em estratégia\n❌ Não investe em conhecimento\n\n✅ Seja dos 10% que fazem diferente!\n\n🔗 Link na bio para começar certo!",
+                    stories: "⚡ REALIDADE: Não existe fórmula mágica! Existe trabalho inteligente + persistência = RESULTADO! 📈"
+                },
+                {
+                    instagram: "🚀 Como transformar R$ 100 em R$ 3.000?\n\nNão é mágica, é MÉTODO!\n\n📊 Passo a passo:\n1. Escolha o produto certo\n2. Aprenda a vender\n3. Seja consistente\n4. Escale o que funciona\n\n💬 Quer o método completo? Chama na DM!",
+                    stories: "💡 INSIGHT: O problema não é falta de oportunidade, é falta de AÇÃO! Pare de planejar e comece a FAZER! 🔥"
+                }
+            ];
+            
+            const randomContent = contents[Math.floor(Math.random() * contents.length)];
+            contentData.monthlyContent[dayKey] = randomContent;
+            
+            showDayContent(day);
+            updateCalendar();
+        }
+
+        function generateMonthContent() {
+            showLoading('calendarLoading');
+            
+            setTimeout(() => {
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+                
+                for (let day = 1; day <= daysInMonth; day++) {
+                    generateDayContent(day);
+                }
+                
+                hideLoading('calendarLoading');
+                alert(`✅ Conteúdo gerado para todo o mês de ${months[currentMonth]}!`);
+                updateStats();
+            }, 3000);
+        }
+
+        // Utility functions
+        function showLoading(loadingId) {
+            document.getElementById(loadingId).classList.add('show');
+        }
+
+        function hideLoading(loadingId) {
+            document.getElementById(loadingId).classList.remove('show');
+        }
+
+        function showResult(resultId, content, title) {
+            const resultDiv = document.getElementById(resultId);
+            
+            if (Array.isArray(content)) {
+                // For carousel content
+                const slides = content.map((slide, index) => 
+                    `<div style="background: white; padding: 10px; margin: 5px 0; border-radius: 8px; border-left: 3px solid #ff6b6b;">
+                        ${slide}
+                    </div>`
+                ).join('');
+                
+                resultDiv.innerHTML = `
+                    <div class="result-card">
+                        <h4>${title}</h4>
+                        <div class="result-content">
+                            ${slides}
+                        </div>
+                        <button class="copy-btn" onclick="copyToClipboard('${content.join('\\n\\n')}')">
+                            📋 Copiar Carrossel
+                        </button>
+                    </div>
+                `;
+            } else if (typeof content === 'object') {
+                // For ads content
+                resultDiv.innerHTML = `
+                    <div class="result-card">
+                        <h4>${title}</h4>
+                        <div class="result-content">
+                            <div style="margin-bottom: 15px;">
+                                <strong>🎯 GANCHO:</strong><br>
+                                ${content.hook}
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <strong>📝 CORPO:</strong><br>
+                                ${content.body.replace(/\n/g, '<br>')}
+                            </div>
+                            <div>
+                                <strong>🚀 CTA:</strong><br>
+                                ${content.cta}
+                            </div>
+                        </div>
+                        <button class="copy-btn" onclick="copyToClipboard('${content.hook}\\n\\n${content.body}\\n\\n${content.cta}')">
+                            📋 Copiar Criativo
+                        </button>
+                    </div>
+                `;
+            } else {
+                // For reels content
+                const script = content.map(line => 
+                    `<div style="background: white; padding: 8px; margin: 3px 0; border-radius: 6px;">
+                        ${line}
+                    </div>`
+                ).join('');
+                
+                resultDiv.innerHTML = `
+                    <div class="result-card">
+                        <h4>${title}</h4>
+                        <div class="result-content">
+                            ${script}
+                        </div>
+                        <button class="copy-btn" onclick="copyToClipboard('${content.join('\\n')}')">
+                            📋 Copiar Roteiro
+                        </button>
+                    </div>
+                `;
+            }
+            
+            resultDiv.style.display = 'block';
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('✅ Copiado para a área de transferência!');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('✅ Copiado para a área de transferência!');
+            }
+        }
+
+        function updateStats() {
+            contentData.totalContent++;
+            contentData.totalRevenue += Math.floor(Math.random() * 500) + 100;
+            
+            document.getElementById('totalContent').textContent = contentData.totalContent;
+            document.getElementById('totalViews').textContent = `R$ ${(contentData.totalRevenue / 1000).toFixed(1)}K`;
+        }
+
+        function showQuickCreate() {
+            const options = [
+                'Carrossel de Autoridade',
+                'Reels Viral',
+                'Criativo para Ads',
+                'Post de Engajamento'
+            ];
+            
+            const choice = prompt(`🚀 CRIAÇÃO RÁPIDA - Escolha uma opção:\n\n${options.map((opt, i) => `${i + 1}. ${opt}`).join('\n')}\n\nDigite o número:`);
+            
+            if (choice) {
+                const index = parseInt(choice) - 1;
+                if (index >= 0 && index < options.length) {
+                    switch(index) {
+                        case 0:
+                            showTab('carousel');
+                            break;
+                        case 1:
+                            showTab('reels');
+                            break;
+                        case 2:
+                            showTab('ads');
+                            break;
+                        case 3:
+                            generateQuickPost();
+                            break;
+                    }
+                }
+            }
+        }
+
+        function generateQuickPost() {
+            const quickPosts = [
+                "🔥 VERDADE que ninguém fala sobre marketing de afiliados:\n\nNão é sobre vender MUITO, é sobre vender para as pessoas CERTAS!\n\n💰 R$ 1.000 vendendo para 10 pessoas certas > R$ 100 vendendo para 1000 pessoas erradas\n\n🎯 Foque no seu avatar ideal!\n\n📲 Salva esse post e marca alguém que precisa ver isso! 👇",
+                
+                "💡 Por que você não consegue vender online?\n\n❌ Não é falta de produto\n❌ Não é falta de público  \n❌ Não é falta de conhecimento\n\n✅ É falta de CONFIANÇA!\n\n🚀 Construa autoridade primeiro, vendas depois!\n\n💬 Concorda? Comenta aí embaixo! 👇",
+                
+                "📊 REALIDADE dos 5% que faturam alto:\n\n1️⃣ Trabalham nas horas que os outros dormem\n2️⃣ Estudam enquanto outros assistem Netflix\n3️⃣ Investem em si mesmos constantemente\n4️⃣ Não desistem no primeiro obstáculo\n\n💪 Quer fazer parte dos 5%?\n\n🔗 Link na bio para começar hoje mesmo!"
+            ];
+            
+            const randomPost = quickPosts[Math.floor(Math.random() * quickPosts.length)];
+            
+            showResult('quickResult', [randomPost], '⚡ Post Rápido Criado!');
+            
+            if (!document.getElementById('quickResult')) {
+                const quickResultDiv = document.createElement('div');
+                quickResultDiv.id = 'quickResult';
+                quickResultDiv.style.display = 'none';
+                document.querySelector('.content').appendChild(quickResultDiv);
+            }
+            
+            document.getElementById('quickResult').style.display = 'block';
+            updateStats();
+        }
+
+        // Initialize app
+        window.onload = function() {
+            updateCalendar();
+            
+            // Add some sample content
+            const today = new Date();
+            const todayKey = `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
+            contentData.monthlyContent[todayKey] = {
+                instagram: "🚀 Começando mais um dia focado nos resultados! Hoje é dia de criar conteúdo que converte! 💪\n\n📊 Meta do dia: 3 posts de qualidade\n🎯 Foco: Engajamento e autoridade\n\n💬 E você, qual sua meta hoje? Conta pra gente! 👇",
+                stories: "☀️ BOM DIA! Lembre-se: cada dia é uma nova oportunidade de construir seu império digital! Vamos que vamos! 🔥"
+            };
+            
+            updateCalendar();
+        };
+
+        // Add click handlers to nav tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach((tab, index) => {
+                tab.addEventListener('click', function() {
+                    const tabNames = ['home', 'carousel', 'reels', 'ads', 'calendar'];
+                    showTab(tabNames[index]);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
